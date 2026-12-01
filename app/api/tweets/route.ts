@@ -58,7 +58,6 @@ export async function POST(request: Request) {
     const newTweet = await Tweet.create({
       user: body.user || "Anonymous",
       content: body.content,
-      timestamp: "Just now",
     });
     return NextResponse.json(newTweet, { status: 201 });
   } catch (error) {

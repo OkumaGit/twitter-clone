@@ -1,4 +1,6 @@
 export const instant = false;
+import Tweet from "@/app/models/Tweet";
+import { connectToDatabase } from "@/app/lib/db";
 type TweetPageProps = {
   params: Promise<{ id: string }>;
 };

@@ -15,7 +15,6 @@ export default function TweetCard({ tweet }: { tweet: Tweet }) {
   const [upvotes, setUpwotes] = useState<string[]>(tweet.upvotes ?? []);
   const [downvotes, setdownvotes] = useState<string[]>(tweet.downvotes ?? []);
   const [isVoting, setIsVoting] = useState(false);
-
   const hasUpvotesd = upvotes.includes(CURRENT_USER_ID);
   const hasDownvoted = downvotes.includes(CURRENT_USER_ID);
 
