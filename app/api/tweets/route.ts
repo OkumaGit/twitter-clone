@@ -2,25 +2,6 @@ import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/app/lib/db";
 import Tweet from "@/app/models/Tweet";
 
-// export function GET() {
-//   const tweets = [
-//     {
-//       id: 1,
-//       user: "JohnDoe",
-//       content: "Hello Next.js!",
-//       timestamp: "2m ago",
-//     },
-//     {
-//       id: 2,
-//       user: "JaneDoe",
-//       content: "Another tweet",
-//       timestamp: "5m ago",
-//     },
-//   ];
-
-//   return NextResponse.json(tweets);
-// }
-
 export async function GET() {
   try {
     await connectToDatabase();

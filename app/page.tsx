@@ -3,9 +3,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import TweetCard from "./components/TweetCard";
 import TweetForm from "./components/TweetForm";
-// import Header from "./components/Header";
-// import Footer from "./components/Footer";
-// import SideBar from "./components/Sidebar";
 
 interface Tweet {
   user: string;
