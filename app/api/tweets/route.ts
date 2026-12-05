@@ -5,25 +5,10 @@ import Tweet from "@/app/models/Tweet";
 export async function GET() {
   try {
     await connectToDatabase();
-
     let tweets = await Tweet.find({}).sort({
       createdAt: -1,
     });
 
-    // if (tweets.length === 0) {
-    //   await Tweet.create([
-    //     {
-    //       user: "JohnDoe",
-    //       content: "Hi from Docker MongoDB",
-    //       timestamp: "1min ago",
-    //     },
-    //     {
-    //       user: "JohnDoe",
-    //       content: "Second tweet from real MongoDB",
-    //       timestamp: "Just now",
-    //     },
-    //   ]);
-    // }
     return NextResponse.json(tweets);
   } catch (error) {
     console.error("Error with getting Tweets", error);

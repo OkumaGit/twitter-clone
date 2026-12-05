@@ -1,4 +1,10 @@
-export function ProfileAvatar({ name }: { name: string }) {
+export function ProfileAvatar({
+  name,
+  showName,
+}: {
+  name: string;
+  showName: boolean;
+}) {
   function getInitials(name: string) {
     return name
       .trim()
@@ -10,14 +16,17 @@ export function ProfileAvatar({ name }: { name: string }) {
   }
 
   return (
-    <div className="flex min-w-0 items-center gap-3">
+    <div className="flex min-w-0 items-center gap-2">
       <div
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-500 font-semibold text-white"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-500 font-semibold text-white"
         aria-label={`${name} avatar`}
       >
         {getInitials(name)}
       </div>
-      <h2 className="truncate text-lg font-semibold">{name}</h2>
+      {}
+      {showName ? (
+        <h2 className="truncate text-lg font-semibold">{name}</h2>
+      ) : null}
     </div>
   );
 }

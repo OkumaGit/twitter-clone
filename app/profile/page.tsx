@@ -25,8 +25,8 @@ export default function Profile() {
           const body = await res.json();
           throw new Error(body.error ?? `HTTP ${res.status}`);
         }
-        const data = await res.json();
-        setTweets(data);
+        const data: Tweet[] = await res.json();
+        setTweets(data.filter((tweet) => tweet.user === CURRENT_USER_ID));
       } catch (error) {
         console.error(error);
       }
@@ -39,12 +39,13 @@ export default function Profile() {
       <div className="mx-auto w-full max-w-2xl space-y-6">
         <main className="mx-auto w-full max-w-2xl">
           <section className="mb-6 rounded-lg bg-white p-4 shadow-sm">
-            <ProfileAvatar name={CURRENT_USER_ID} />
+            <ProfileAvatar showName={true} name={CURRENT_USER_ID} />
+            <p>posts: {tweets.length}</p>
           </section>
           <section aria-labelledby="latest-tweets">
             <div className="flex w-full max-w-2xl justify-between">
               <h2 id="latest-tweets" className="mb-4 text-xl font-bold">
-                Latest Tweets
+                User Tweets
               </h2>
               <p>{tweets.length}</p>
             </div>
@@ -52,7 +53,7 @@ export default function Profile() {
               {tweets.map((tweet) => (
                 <div key={tweet._id}>
                   <Link key={tweet._id} href={`/tweet/${tweet._id}`}>
-                    <TweetCard tweet={tweet} />
+                    <TweetCard interactive={true} tweet={tweet} />
                   </Link>
                 </div>
               ))}

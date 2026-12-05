@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import type { SubmitEvent } from "react";
+import { ProfileAvatar } from "./ProfileAvatar";
 
 export default function TweetForm() {
   const [content, setContent] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const isContentEmpty = !content.trim();
 
   async function submitTweet(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -54,12 +56,7 @@ export default function TweetForm() {
   return (
     <>
       <div className="mb-4 flex items-center gap-3">
-        <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-500 font-semibold text-white"
-          aria-label={`${userName} avatar`}
-        >
-          {getInitials(userName)}
-        </div>
+        <ProfileAvatar name={userName} showName={false} />
         <h2 className="text-lg font-semibold">What's new?</h2>
       </div>
       <form onSubmit={submitTweet} className="space-y-3">
@@ -73,7 +70,7 @@ export default function TweetForm() {
         />
         <button
           type="submit"
-          disabled={isSending}
+          disabled={isSending || isContentEmpty}
           className="rounded-lg bg-sky-500 px-4 py-2 text-white disabled:opacity-50"
         >
           {isSending ? "Publishing..." : "Publish"}

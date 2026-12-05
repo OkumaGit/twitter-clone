@@ -41,7 +41,7 @@ export default function Home() {
             {tweets.map((tweet) => (
               <div key={tweet._id}>
                 <Link key={tweet._id} href={`/tweet/${tweet._id}`}>
-                  <TweetCard tweet={tweet} />
+                  <TweetCard interactive={true} tweet={tweet} />
                 </Link>
               </div>
             ))}
