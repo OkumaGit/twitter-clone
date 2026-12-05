@@ -3,6 +3,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import TweetCard from "../components/TweetCard";
 import TweetForm from "../components/TweetForm";
+import { ProfileAvatar } from "@/app/components/ProfileAvatar";
+import Tweet from "@/app/models/Tweet";
+import { CURRENT_USER_ID } from "@/app/lib/auth";
 
 interface Tweet {
   user: string;
@@ -36,7 +39,7 @@ export default function Profile() {
       <div className="mx-auto w-full max-w-2xl space-y-6">
         <main className="mx-auto w-full max-w-2xl">
           <section className="mb-6 rounded-lg bg-white p-4 shadow-sm">
-            <TweetForm />
+            <ProfileAvatar name={CURRENT_USER_ID} />
           </section>
           <section aria-labelledby="latest-tweets">
             <div className="flex w-full max-w-2xl justify-between">
