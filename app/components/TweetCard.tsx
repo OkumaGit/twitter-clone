@@ -2,33 +2,54 @@
 import { useState } from "react";
 import { CURRENT_USER_ID } from "../lib/auth";
 import { ProfileAvatar } from "./ProfileAvatar";
-
-type Tweet = {
-  _id: string;
-  user: string;
-  content: string;
-  timestamp: string;
-  interactive?: boolean;
-  upvotes?: string[];
-};
+import type { ITweet } from "../models/Tweet";
 
 export default function TweetCard({
   tweet,
   interactive = false,
 }: {
-  tweet: Tweet;
+  tweet: ITweet;
   interactive?: boolean;
 }) {
   const [upvotes, setUpvotes] = useState<string[]>(tweet.upvotes ?? []);
-  const hasUpvoted = upvotes.includes(CURRENT_USER_ID);
+  const [downvotes, setDownvotes] = useState<string[]>(tweet.downvotes ?? []);
+  const hasUpvoted = upvotes.includes(CURRENT_USER_ID); //Change to real user
+  const hasDownvoted = downvotes.includes(CURRENT_USER_ID); //Change to real user
 
-  function toggleLike(event: React.MouseEvent<HTMLButtonElement>) {
+  async function sendVote(voteType: "up" | "down") {
+    const res = await fetch(`/api/tweets/${tweet._id}/vote`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: CURRENT_USER_ID, voteType }),
+    });
+
+    if (!res.ok) {
+      throw new Error("Vote request failed");
+    }
+
+    const data = await res.json();
+    setUpvotes(data.upvotes ?? []);
+    setDownvotes(data.downvotes ?? []);
+  }
+
+  async function toggleLike(event: React.MouseEvent<HTMLButtonElement>) {
     event.preventDefault();
-    setUpvotes((prev) =>
-      prev.includes(CURRENT_USER_ID)
-        ? prev.filter((id) => id !== CURRENT_USER_ID)
-        : [...prev, CURRENT_USER_ID],
-    );
+    event.stopPropagation();
+    try {
+      await sendVote("up");
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  async function toggleDownvote(event: React.MouseEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+    try {
+      await sendVote("down");
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   return (
@@ -60,9 +81,36 @@ export default function TweetCard({
             className="h-4 w-4"
             aria-hidden="true"
           >
-            <path d="M12 21s-6.7-4.3-9.2-8A5.5 5.5 0 0 1 12 5.6 5.5 5.5 0 0 1 21.2 13c-2.5 3.7-9.2 8-9.2 8z" />
+            <path d="M12 19V5" />
+            <path d="M6 11l6-6 6 6" />
           </svg>
           <span>{upvotes.length}</span>
+        </button>
+        <button
+          type="button"
+          onClick={toggleDownvote}
+          aria-pressed={hasDownvoted}
+          aria-label={hasDownvoted ? "Remove downvote" : "Downvote tweet"}
+          className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-sm transition ${
+            hasDownvoted
+              ? "border-red-300 bg-red-50 text-red-600"
+              : "border-zinc-300 text-zinc-600 hover:bg-zinc-100"
+          }`}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill={hasDownvoted ? "currentColor" : "none"}
+            stroke="currentColor"
+            strokeWidth="2"
+            className="h-4 w-4"
+            aria-hidden="true"
+          >
+            {/* Arrow down icon */}
+            <path d="M12 5v14" />
+            <path d="M6 13l6 6 6-6" />
+          </svg>
+          <span>{downvotes.length}</span>
         </button>
       </div>
     </article>

@@ -3,17 +3,18 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import TweetCard from "./components/TweetCard";
 import TweetForm from "./components/TweetForm";
+import { ITweet } from "./models/Tweet";
 
-interface Tweet {
-  user: string;
-  content: string;
-  timestamp: string;
-  _id: string;
-}
+// interface Tweet {
+//   user: string;
+//   content: string;
+//   timestamp: string;
+//   _id: string;
+// }
 
 export default function Home() {
   // Fetching tweets
-  const [tweets, setTweets] = useState<Tweet[]>([]);
+  const [tweets, setTweets] = useState<ITweet[]>([]);
   useEffect(() => {
     async function fetchTweets() {
       const res = await fetch("/api/tweets");

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import TweetCard from "../components/TweetCard";
 import TweetForm from "../components/TweetForm";
 import { ProfileAvatar } from "@/app/components/ProfileAvatar";
-import Tweet from "@/app/models/Tweet";
+import { ITweet } from "../models/Tweet";
 import { CURRENT_USER_ID } from "@/app/lib/auth";
 
 interface Tweet {
@@ -16,7 +16,7 @@ interface Tweet {
 
 export default function Profile() {
   // Fetching tweets
-  const [tweets, setTweets] = useState<Tweet[]>([]);
+  const [tweets, setTweets] = useState<ITweet[]>([]);
   useEffect(() => {
     async function fetchTweets() {
       try {
@@ -25,7 +25,7 @@ export default function Profile() {
           const body = await res.json();
           throw new Error(body.error ?? `HTTP ${res.status}`);
         }
-        const data: Tweet[] = await res.json();
+        const data: ITweet[] = await res.json();
         setTweets(data.filter((tweet) => tweet.user === CURRENT_USER_ID));
       } catch (error) {
         console.error(error);
