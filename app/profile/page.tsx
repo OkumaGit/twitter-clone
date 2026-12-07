@@ -2,17 +2,17 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import TweetCard from "../components/TweetCard";
-import TweetForm from "../components/TweetForm";
 import { ProfileAvatar } from "@/app/components/ProfileAvatar";
 import { ITweet } from "../models/Tweet";
 import { CURRENT_USER_ID } from "@/app/lib/auth";
+// import TweetForm from "../components/TweetForm";
 
-interface Tweet {
-  user: string;
-  content: string;
-  timestamp: string;
-  _id: string;
-}
+// interface Tweet {
+//   user: string;
+//   content: string;
+//   timestamp: string;
+//   _id: string;
+// }
 
 export default function Profile() {
   // Fetching tweets

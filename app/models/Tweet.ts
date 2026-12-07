@@ -2,11 +2,11 @@ import mongoose, { Schema, models, model } from "mongoose";
 
 export interface ITweet {
   _id: string;
+  interactive?: boolean;
+  createdAt?: Date;
   user: string;
   content: string;
   timestamp?: string;
-  interactive?: boolean;
-  createdAt?: Date;
   upvotes: string[];
   downvotes: string[];
 }
