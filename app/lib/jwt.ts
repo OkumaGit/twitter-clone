@@ -17,7 +17,7 @@ function getSecret(): Uint8Array {
 }
 
 export async function signAuthToken(user: AuthPayload): Promise<string> {
-  new SignJWT({ username: user.username })
+  return new SignJWT({ username: user.username })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(user.userId)
     .setIssuedAt()
@@ -51,10 +51,3 @@ export async function getSessionUser(): Promise<AuthPayload | null> {
   if (!token) return null;
   return verifyAuthToken(token);
 }
-
-// app/components/Login_Register.tsx и страницы
-
-// Сам компонент Login_Register.tsx написан отлично! Единственное:
-
-// Не забудьте создать страницу app/register/page.tsx по аналогии с app/login/page.tsx, передав <Login_Register mode="register" />.
-// Чуть позже, когда добавим AuthContext, сюда нужно будет добавить вызов refreshUser() после успешного ответа сервера, чтобы Sidebar сразу обновлялся без перезагрузки страницы.
