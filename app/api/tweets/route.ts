@@ -8,16 +8,24 @@ export async function GET() {
     let tweets = await Tweet.find({}).sort({
       createdAt: -1,
     });
+    const { searchParams } = new URL(request.url);
+    const userFilter = searchParams.get("user");
+    const query = userFilter ? { user: userFilter } : {};
+    const tweets = await Tweet.find(query).sort({ createdAt: -1 });
 
     return NextResponse.json(tweets);
   } catch (error) {
     console.error("Error with getting Tweets", error);
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
-  return NextResponse.json({ error: "Server error" }, { status: 500 });
 }
 
 export async function POST(request: Request) {
   try {
+    const session = await getSessionUser();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     await connectToDatabase();
     const body = await request.json();
 

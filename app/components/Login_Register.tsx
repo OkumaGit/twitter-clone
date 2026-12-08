@@ -1,8 +1,8 @@
 "use client";
-
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
+import { useAuth } from "../context/AuthContext";
 
 interface LoginRegisterProps {
   mode?: "login" | "register";
@@ -11,14 +11,14 @@ interface LoginRegisterProps {
 export default function Login_Register({ mode = "login" }: LoginRegisterProps) {
   const router = useRouter();
   const isRegister = mode === "register";
-
+  const { refreshUser } = useAuth();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
     setIsSubmitting(true);
@@ -41,7 +41,7 @@ export default function Login_Register({ mode = "login" }: LoginRegisterProps) {
         setError(data?.error || "Authentication failed");
         return;
       }
-
+      await refreshUser();
       router.push("/");
       router.refresh();
     } catch {
@@ -118,7 +118,7 @@ export default function Login_Register({ mode = "login" }: LoginRegisterProps) {
             placeholder="••••••••"
             autoComplete={isRegister ? "new-password" : "current-password"}
             required
-            minLength={6}
+            minLength={isRegister ? 6 : undefined}
             disabled={isSubmitting}
             className="mt-2 w-full rounded-lg border border-zinc-300 px-3 py-2 text-zinc-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
           />

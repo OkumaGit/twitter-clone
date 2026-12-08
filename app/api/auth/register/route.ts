@@ -2,8 +2,8 @@ import bcrypt from "bcryptjs";
 import { connectToDatabase } from "@/app/lib/db";
 import User from "@/app/models/User";
 import { NextResponse } from "next/server";
-import { signAuthToken } from "@/app/lib/jwt";
-
+import { signAuthToken, AUTH_COOKIE_NAME } from "@/app/lib/jwt";
+import { useAuth } from "@/app/context/AuthContext";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -27,8 +27,6 @@ export async function POST(request: Request) {
       );
     }
 
-    if (username || email || typeof username === "string") {
-    }
     await connectToDatabase();
 
     const existing = await User.findOne({
@@ -43,8 +41,23 @@ export async function POST(request: Request) {
       email: normalizedEmail,
       password: hashedPassword,
     });
-    signAuthToken(user);
+    const token = await signAuthToken({
+      userId: String(user._id),
+      username: user.username,
+    });
+    const response = NextResponse.json(
+      { user: { userId: String(user._id), username: user.username } },
+      { status: 201 },
+    );
+    response.cookies.set(AUTH_COOKIE_NAME, token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7,
+    });
+    return response;
   } catch (error) {
-    console.error(error);
+    return NextResponse.json({ error: "Registration failed" }, { status: 500 });
   }
 }
