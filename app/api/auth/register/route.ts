@@ -3,7 +3,7 @@ import { connectToDatabase } from "@/app/lib/db";
 import User from "@/app/models/User";
 import { NextResponse } from "next/server";
 import { signAuthToken, AUTH_COOKIE_NAME } from "@/app/lib/jwt";
-import { useAuth } from "@/app/context/AuthContext";
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -32,6 +32,7 @@ export async function POST(request: Request) {
     const existing = await User.findOne({
       $or: [{ email: normalizedEmail }, { username: normalizedUsername }],
     });
+    //Check if already exist
     if (existing) {
       return NextResponse.json({ error: "already exists" }, { status: 409 });
     }

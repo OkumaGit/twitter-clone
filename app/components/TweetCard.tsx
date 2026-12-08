@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import { CURRENT_USER_ID } from "../lib/auth";
 import { ProfileAvatar } from "./ProfileAvatar";
 import type { ITweet } from "../models/Tweet";
+import { useAuth } from "../context/AuthContext";
 
 export default function TweetCard({
   tweet,
@@ -13,14 +13,15 @@ export default function TweetCard({
 }) {
   const [upvotes, setUpvotes] = useState<string[]>(tweet.upvotes ?? []);
   const [downvotes, setDownvotes] = useState<string[]>(tweet.downvotes ?? []);
-  const hasUpvoted = upvotes.includes(CURRENT_USER_ID); //Change to real user
-  const hasDownvoted = downvotes.includes(CURRENT_USER_ID); //Change to real user
+  const { user } = useAuth();
+  const hasUpvoted = Boolean(user && upvotes.includes(user.username)); //Change to real user
+  const hasDownvoted = Boolean(user && downvotes.includes(user.username)); //Change to real user
 
   async function sendVote(voteType: "up" | "down") {
     const res = await fetch(`/api/tweets/${tweet._id}/vote`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId: CURRENT_USER_ID, voteType }),
+      body: JSON.stringify({ userId: user?.username, voteType }),
     });
 
     if (!res.ok) {
