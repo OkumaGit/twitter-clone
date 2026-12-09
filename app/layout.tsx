@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "./components/Footer";
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="flex min-h-screen flex-col">
             <div className="mx-auto flex w-full max-w-6xl flex-1 gap-6 px-4 py-6">
               <div className="sticky top-6 hidden h-[calc(100vh-3rem)] w-56 shrink-0 flex-col justify-start self-start lg:flex">
-                <SideBar />
+                <Suspense fallback={null}>
+                  <SideBar />
+                </Suspense>
               </div>
 
               <main className="min-w-0 flex-1">{children}</main>
