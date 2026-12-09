@@ -25,7 +25,9 @@ export function ProfileAvatar({
       </div>
       {}
       {showName ? (
-        <h2 className="truncate text-lg font-semibold">{name}</h2>
+        <h2 className="truncate text-lg font-semibold group-hover:text-sky-600">
+          {name}
+        </h2>
       ) : null}
     </div>
   );

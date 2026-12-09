@@ -38,10 +38,7 @@ export default function SideBar() {
       <div className="flex flex-1 flex-col justify-between">
         <nav className="space-y-2" aria-label="Main nav">
           {links.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
+            const active = pathname === link.href;
             return (
               <Link
                 key={link.href}

@@ -57,6 +57,12 @@ export default function TweetCard({
     }
   }
 
+  function goToProfile(event: React.MouseEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+    router.push(`/profile/${encodeURIComponent(tweet.user)}`);
+  }
+
   function openDeleteModal(event: React.MouseEvent<HTMLButtonElement>) {
     event.preventDefault();
     event.stopPropagation();
@@ -103,7 +109,13 @@ export default function TweetCard({
         className={`w-full rounded border-zinc-300 text-zinc-600 bg-white p-3 shadow-sm ${interactive ? "hover:bg-sky-100 transition-colors" : ""}`}
       >
         <div className="flex w-full justify-between">
-          <ProfileAvatar showName={true} name={tweet.user} />
+          <button
+            type="button"
+            onClick={goToProfile}
+            className="group cursor-pointer text-left"
+          >
+            <ProfileAvatar showName={true} name={tweet.user} />
+          </button>
 
           {user?.username === tweet.user && (
             <button

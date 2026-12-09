@@ -67,7 +67,7 @@ export async function POST(request: Request) {
       maxAge: 60 * 60 * 24 * 7,
     });
     return response;
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Registration failed" }, { status: 500 });
   }
 }
