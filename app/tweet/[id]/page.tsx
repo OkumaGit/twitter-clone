@@ -38,6 +38,7 @@ export default async function TweetPage({ params }: TweetPageProps) {
     upvotes: tweetDoc.upvotes ?? [],
     downvotes: tweetDoc.downvotes ?? [],
     comments,
+    createdAt: tweetDoc.createdAt,
   };
 
   return (

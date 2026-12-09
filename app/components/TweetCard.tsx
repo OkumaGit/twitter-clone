@@ -5,6 +5,15 @@ import type { ITweet } from "../models/Tweet";
 import { useAuth } from "../context/AuthContext";
 import { useRouter } from "next/navigation";
 
+function timeAgo(date?: string | Date) {
+  if (!date) return "Just now";
+  const mins = Math.floor((Date.now() - new Date(date).getTime()) / 60000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins} min ago`;
+  const hours = Math.floor(mins / 60);
+  return hours < 24 ? `${hours} h ago` : `${Math.floor(hours / 24)} d ago`;
+}
+
 export default function TweetCard({
   tweet,
   interactive = false,
@@ -146,7 +155,9 @@ export default function TweetCard({
         </div>
 
         <p className="mt-1 text-sm">{tweet.content}</p>
-        <small className="mt-2 block text-zinc-500">{tweet.timestamp}</small>
+        <small className="mt-2 block text-zinc-500">
+          {timeAgo(tweet.createdAt)}
+        </small>
         <div className="mt-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <button
