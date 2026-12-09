@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 import { connectToDatabase } from "@/app/lib/db";
 import Tweet from "@/app/models/Tweet";
+import { getSessionUser } from "@/app/lib/jwt";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -17,9 +18,15 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       voteType?: VoteType;
     };
 
-    const { userId, voteType } = body;
+    const { voteType } = body;
 
-    if (!userId || typeof userId !== "string") {
+    const session = await getSessionUser();
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    const userId = session.username;
+
+    if (!userId) {
       return NextResponse.json(
         { error: "userId is required" },
         { status: 400 },

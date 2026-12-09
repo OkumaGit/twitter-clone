@@ -4,6 +4,8 @@ import User from "@/app/models/User";
 import { NextResponse } from "next/server";
 import { signAuthToken, AUTH_COOKIE_NAME } from "@/app/lib/jwt";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -23,6 +25,13 @@ export async function POST(request: Request) {
     if (!normalizedUsername || !normalizedEmail || password.length < 6) {
       return NextResponse.json(
         { error: "Username, email and password (min 6 chars) are required" },
+        { status: 400 },
+      );
+    }
+
+    if (!EMAIL_REGEX.test(normalizedEmail)) {
+      return NextResponse.json(
+        { error: "Invalid email address" },
         { status: 400 },
       );
     }

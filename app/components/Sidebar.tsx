@@ -3,9 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Header from "./Header";
+import { useAuth } from "../context/AuthContext";
+import { useRouter } from "next/navigation";
 
 export default function SideBar() {
+  const { user, loading, logout } = useAuth();
+  const router = useRouter();
   const pathname = usePathname();
+
+  async function handleLogout() {
+    await logout();
+    router.push("/login");
+    router.refresh();
+  }
 
   function getInitials(name: string) {
     return name
@@ -17,7 +27,7 @@ export default function SideBar() {
       .join("");
   }
 
-  const userName = "John Doe";
+  const userName = user?.username ?? "Guest";
   const links = [
     { label: "Main", href: "/" },
     { label: "Profile", href: "/profile" },
@@ -57,8 +67,9 @@ export default function SideBar() {
             </div>
             <h2 className="truncate text-lg font-semibold">{userName}</h2>
           </div>
-          <Link href="/">
+          {loading ? null : user ? (
             <button
+              onClick={handleLogout}
               type="button"
               aria-label="Log out"
               title="Log out"
@@ -80,7 +91,14 @@ export default function SideBar() {
                 <line x1="21" x2="9" y1="12" y2="12" />
               </svg>
             </button>
-          </Link>
+          ) : (
+            <Link
+              className="block rounded-xl px-4 py-3 text-right text-sm transition hover:bg-white hover:text-zinc-900 hover:shadow-sm"
+              href="/login"
+            >
+              Login
+            </Link>
+          )}
         </div>
       </div>
     </aside>

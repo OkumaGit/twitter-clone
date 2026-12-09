@@ -8,6 +8,8 @@ interface LoginRegisterProps {
   mode?: "login" | "register";
 }
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export default function Login_Register({ mode = "login" }: LoginRegisterProps) {
   const router = useRouter();
   const isRegister = mode === "register";
@@ -21,6 +23,13 @@ export default function Login_Register({ mode = "login" }: LoginRegisterProps) {
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+
+    const trimmedEmail = email.trim();
+    if (isRegister && !EMAIL_REGEX.test(trimmedEmail)) {
+      setError("Please enter a valid email address (e.g. name@example.com)");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {

@@ -3,11 +3,15 @@
 import { useState } from "react";
 import type { SubmitEvent } from "react";
 import { ProfileAvatar } from "./ProfileAvatar";
+import { useAuth } from "../context/AuthContext";
 
 export default function TweetForm() {
   const [content, setContent] = useState("");
+
   const [isSending, setIsSending] = useState(false);
   const isContentEmpty = !content.trim();
+
+  const { user } = useAuth();
 
   async function submitTweet(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,7 +28,6 @@ export default function TweetForm() {
         },
         body: JSON.stringify({
           content: content.trim(),
-          user: "JohnDoe",
         }),
       });
 
@@ -41,22 +44,10 @@ export default function TweetForm() {
     }
   }
 
-  function getInitials(name: string) {
-    return name
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0].toUpperCase())
-      .join("");
-  }
-
-  const userName = "John Doe";
-
   return (
     <>
       <div className="mb-4 flex items-center gap-3">
-        <ProfileAvatar name={userName} showName={false} />
+        <ProfileAvatar name={user?.username ?? "Guest"} showName={false} />
         <h2 className="text-lg font-semibold">What's new?</h2>
       </div>
       <form onSubmit={submitTweet} className="space-y-3">

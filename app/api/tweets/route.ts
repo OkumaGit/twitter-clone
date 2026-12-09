@@ -32,8 +32,8 @@ export async function POST(request: Request) {
       );
     }
     const newTweet = await Tweet.create({
-      user: body.user || "Anonymous",
-      content: body.content,
+      user: session.username,
+      content: body.content.trim(),
     });
     return NextResponse.json(newTweet, { status: 201 });
   } catch (error) {

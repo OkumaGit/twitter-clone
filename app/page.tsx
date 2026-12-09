@@ -5,13 +5,6 @@ import TweetCard from "./components/TweetCard";
 import TweetForm from "./components/TweetForm";
 import { ITweet } from "./models/Tweet";
 
-// interface Tweet {
-//   user: string;
-//   content: string;
-//   timestamp: string;
-//   _id: string;
-// }
-
 export default function Home() {
   // Fetching tweets
   const [tweets, setTweets] = useState<ITweet[]>([]);
