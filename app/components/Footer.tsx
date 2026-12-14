@@ -1,28 +1,56 @@
+"use client";
+import { useState, useEffect } from "react";
+
 export default function Footer() {
   const COPYRIGHT_YEAR = 2026;
+  const [isTyped, setIsTyped] = useState(false);
+  // const searchField = document.querySelector("");
+  useEffect(() => {}, [isTyped]);
+
   return (
     <footer className="border-t border-zinc-200 bg-white">
       <div className="mx-auto flex flex-col max-w-6xl justify-between px-4 py-3">
-        <div className="flex items-center border pl-4 gap-2 bg-white border-gray-500/30 h-[46px] rounded-full overflow-hidden max-w-md w-full">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="30"
-            height="30"
-            viewBox="0 0 30 30"
-            fill="#6B7280"
+        <div className="flex flex-col gap-4 max-w-72 w-full">
+          <div className="flex items-center border pl-3 gap-2 bg-white border-gray-500/30 h-12 rounded-md overflow-hidden">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m15.75 15.75-3.262-3.262M14.25 8.25a6 6 0 1 1-12 0 6 6 0 0 1 12 0"
+                stroke="#6B7280"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <input
+              onChange={(e) => setIsTyped(e.target.value.trim().length > 0)}
+              type="text"
+              placeholder="Search tweet or author"
+              className="w-full h-full outline-none text-gray-500 placeholder-gray-500 text-sm"
+            />
+          </div>
+
+          <div
+            className={`${isTyped ? "block" : "hidden"} py-3 bg-white border border-gray-500/30 rounded-md overflow-hidden`}
           >
-            <path d="M13 3C7.489 3 3 7.489 3 13s4.489 10 10 10a9.95 9.95 0 0 0 6.322-2.264l5.971 5.971a1 1 0 1 0 1.414-1.414l-5.97-5.97A9.95 9.95 0 0 0 23 13c0-5.511-4.489-10-10-10m0 2c4.43 0 8 3.57 8 8s-3.57 8-8 8-8-3.57-8-8 3.57-8 8-8" />
-          </svg>
-          <input
-            type="text"
-            className="w-full h-full outline-none text-sm text-gray-500"
-          />
-          <button
-            type="submit"
-            className="bg-sky-500 transition hover:bg-blue-700 w-32 h-9 rounded-full text-sm text-white mr-[5px]"
-          >
-            Search
-          </button>
+            <p className="text-sm text-gray-500 py-1 hover:bg-gray-200/80 cursor-pointer px-4">
+              India
+            </p>
+            <p className="text-sm text-gray-500 py-1 hover:bg-gray-200/80 cursor-pointer px-4">
+              Indonesia
+            </p>
+            <p className="text-sm text-gray-500 py-1 hover:bg-gray-200/80 cursor-pointer px-4">
+              Iran
+            </p>
+            <p className="text-sm text-gray-500 py-1 hover:bg-gray-200/80 cursor-pointer px-4">
+              Israel
+            </p>
+          </div>
         </div>
         {/* <ul className="flex gap-3">
           <li>
