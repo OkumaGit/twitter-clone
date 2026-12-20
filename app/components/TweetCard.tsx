@@ -37,7 +37,9 @@ export default function TweetCard({
       body: JSON.stringify({ userId: user?.username, voteType }),
     });
 
-    if (!res.ok) {
+    if (!user) {
+      router.push("/login");
+    } else if (!res.ok) {
       throw new Error("Vote request failed");
     }
 
