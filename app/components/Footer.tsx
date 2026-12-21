@@ -9,8 +9,6 @@ export default function Footer() {
   const [tweets, setTweets] = useState<ITweet[]>([]);
   const COPYRIGHT_YEAR = 2026;
   const [query, setQuery] = useState("");
-  // const searchField = document.querySelector("");
-  // useEffect(() => {}, [query]);
   useEffect(() => {
     async function getTweets() {
       const res = await fetch("/api/tweets");
@@ -121,13 +119,6 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        {/* <ul className="flex gap-3">
-          <li>
-            <a href="" />
-            Link
-          </li>
-          <li>Link</li>
-        </ul> */}
         <Hashtags tweet={tweets} />
         <div className="">
           © {COPYRIGHT_YEAR} Microblog. Built for learning.

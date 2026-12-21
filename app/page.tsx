@@ -19,29 +19,27 @@ export default function Home() {
   //
 
   return (
-    <div>
-      <main className="mx-auto w-full max-w-2xl">
-        <section className="mb-6 rounded-lg bg-white p-4 shadow-sm">
-          <TweetForm />
-        </section>
-        <section aria-labelledby="latest-tweets">
-          <div className="flex w-full max-w-2xl justify-between">
-            <h2 id="latest-tweets" className="mb-4 text-xl font-bold">
-              Latest Tweets
-            </h2>
-            <p>{tweets.length}</p>
-          </div>
-          <div className="space-y-4">
-            {tweets.map((tweet) => (
-              <div key={tweet._id}>
-                <Link key={tweet._id} href={`/tweet/${tweet._id}`}>
-                  <TweetCard interactive={true} tweet={tweet} />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </section>
-      </main>
-    </div>
+    <main className="mx-auto w-full max-w-2xl">
+      <section className="mb-6 rounded-lg bg-white p-4 shadow-sm">
+        <TweetForm />
+      </section>
+      <section aria-labelledby="latest-tweets">
+        <div className="flex w-full max-w-2xl justify-between">
+          <h2 id="latest-tweets" className="mb-4 text-xl font-bold">
+            Latest Tweets
+          </h2>
+          <p>{tweets.length}</p>
+        </div>
+        <div className="space-y-4">
+          {tweets.map((tweet) => (
+            <div key={tweet._id}>
+              <Link key={tweet._id} href={`/tweet/${tweet._id}`}>
+                <TweetCard interactive={true} tweet={tweet} />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
