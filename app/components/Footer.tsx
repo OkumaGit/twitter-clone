@@ -11,9 +11,16 @@ export default function Footer() {
   const [query, setQuery] = useState("");
   useEffect(() => {
     async function getTweets() {
-      const res = await fetch("/api/tweets");
-      const data: ITweet[] = await res.json();
-      setTweets(data);
+      try {
+        const res = await fetch("/api/tweets");
+        const data: ITweet[] = await res.json();
+
+        if (Array.isArray(data)) {
+          setTweets(data);
+        }
+      } catch (error) {
+        console.error("Failed to load tweets: ", error);
+      }
     }
 
     getTweets();

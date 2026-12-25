@@ -48,3 +48,7 @@ next-env.d.ts
 # /04_milestone
 # /05_milestone
 # /06_milestone
+
+deps.html
+deps.mmd
+.dependency-cruiser.js

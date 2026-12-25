@@ -5,6 +5,7 @@ import "./globals.css";
 import Footer from "./components/Footer";
 import SideBar from "./components/Sidebar";
 import Providers from "./components/Providers";
+export const instant = false;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
