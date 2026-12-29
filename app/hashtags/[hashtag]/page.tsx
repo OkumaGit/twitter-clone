@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import type { ITweet } from "@/app/models/Tweet";
 import { useParams } from "next/navigation";
 import TweetCard from "@/app/components/TweetCard";
 import Link from "next/link";
 
-export default function HashtagPage() {
+function HashtagContent() {
   const [tweets, setTweets] = useState<ITweet[]>([]);
   const params = useParams<{ hashtag: string }>();
   const hashtag = params?.hashtag ? decodeURIComponent(params.hashtag) : "";
@@ -57,4 +57,14 @@ export default function HashtagPage() {
         </div> */}
     </div>
   );
+}
+
+export default function HashtagPage() {
+  {
+    return (
+      <Suspense fallback={<p className="text-zinc-500">Loading...</p>}>
+        <HashtagContent />
+      </Suspense>
+    );
+  }
 }
