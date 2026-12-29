@@ -37,9 +37,9 @@ export default function HashtagPage() {
         <h2 id="latest-tweets" className="mb-4 text-xl font-bold">
           {hashtag}
         </h2>
-        <p>{tweets.length}</p>
+        <p className="tweetLength">{tweets.length}</p>
       </div>
-      <div className="space-y-4">
+      <div className="space-y-4 ">
         {matchedTweets.map((item) => (
           <Link key={item._id} href={`/tweet/${item._id}`}>
             <TweetCard interactive={true} tweet={item} />
