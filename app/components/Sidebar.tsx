@@ -31,6 +31,8 @@ export default function SideBar() {
   const links = [
     { label: "Main", href: "/" },
     { label: "Profile", href: "/profile" },
+    { label: "Notifications", href: "/notifications" },
+    { label: "Settings", href: "/settings" },
   ];
   return (
     <aside className="sticky pb-6 top-0 flex flex-col h-screen w-56 shrink-0 self-start">

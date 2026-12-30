@@ -39,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
 
               <main className="min-w-0 flex-1">{children}</main>
+
               <div className="sticky top-6 hidden h-[calc(100vh-3rem)] w-56 shrink-0 flex-col justify-start self-start lg:flex">
                 <Footer />
               </div>
