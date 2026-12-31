@@ -41,17 +41,23 @@ export default function SideBar() {
         <nav className="space-y-2" aria-label="Main nav">
           {links.map((link) => {
             const active = pathname === link.href;
+            const isNotifications = link.href === "/notifications";
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`block w-full rounded-xl px-4 py-3 text-left text-sm transition ${
+                className={`flex items-center justify-between w-full rounded-xl px-4 py-3 text-left text-sm transition ${
                   active
                     ? "bg-blue-600 font-semibold text-white shadow-sm"
                     : "font-medium text-zinc-600 hover:bg-white hover:text-zinc-900 hover:shadow-sm"
                 }`}
               >
                 {link.label}
+                {isNotifications ? (
+                  <span className="rounded-full bg-blue-500 px-2 py-0.5 text-xs font-semibold text-white">
+                    3
+                  </span>
+                ) : null}
               </Link>
             );
           })}
